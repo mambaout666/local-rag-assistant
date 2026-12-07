@@ -1,0 +1,7 @@
+在 PowerShell 中执行 rg --version，可以查看电脑上已经安装的 ripgrep 版本。这个版本取决于电脑装的是哪一版。
+
+PowerShell 找不到 rg 的排查步骤。先运行 Get-Command rg 检查 PATH 能否找到 rg.exe。如果刚修改过 PATH，重新打开终端再试。常见报错是“无法将 rg 识别为 cmdlet”。
+
+如果结果里没有隐藏文件，检查命令里是否带了 --hidden。如果文件被 .gitignore 忽略，再检查是否需要 --no-ignore。
+
+在 PowerShell 里搜索含美元符号的内容，可用单引号包住搜索词。比如 rg -F '$name' .，这样 PowerShell 会把 $name 作为普通文字交给 ripgrep。
